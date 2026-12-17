@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="periwinkle">
+<!-- THEME: change data-theme above to  periwinkle | paper | teal
+     (periwinkle = your CV page, paper = your Home page, teal = your Art page).
+     The three dots in the top-right switch it live while you preview. -->
+<head>
+  <meta charset="utf-8">
+  <title>Which gyrochronology clock should you use?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏳</text></svg>">
+
+  <!-- FONTS (Google Fonts). Script = Pinyon Script, serif = Cormorant Garamond,
+       sans = Space Grotesk, small buttons = DM Mono. Swap them in css/styles.css section 2. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Mono&family=Pinyon+Script&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- STYLE: colors, fonts, glass, spacing -> edit css/styles.css -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<main class="frame">
+
+  <!-- HEADER ROW: small label (left) · script title (center) · theme dots (right) -->
+  <header class="top">
+    <span class="top-label">Age-dating nearby FGK-type planet hosts</span>
+    <span class="top-script"></span>
+    <!-- THEME DOTS: delete this whole <div> (and js/theme.js) if you don't want a switcher -->
+   <!-- LIGHT/DARK TOGGLE: delete this button (and js/theme.js) to remove it -->
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark">
+  <span data-mode="light">Light</span> / <span data-mode="dark">Dark</span>
+</button>
+  </header>
+  <hr class="rule">
+
+  <!-- TITLE (script). The * pairs with the footnote at the bottom. -->
+  <h1 class="title">Gyrochronological Ages<span class="star">*</span></h1>
+
+  <!-- INTRO PARAGRAPH + hint pill -->
+  <div class="intro">
+    <p class="lede">Comparison of the ages estimated using three empirical frameworks for the <span id="n-hosts">70</span> nearby FGK planet hosts. The frameworks differ in their calibration ranges and estimation precision.</p>
+    <p class="hint" id="hint"></p>
+  </div>
+
+  <!-- PLOT CARD: the empty <svg> is filled in by js/chart.js -->
+  <section class="plot-card">
+    <svg id="chart" role="img" aria-label="Host star ages by method on a gigayear axis"></svg>
+
+    <!-- LEGEND: wording here, dot styles in css/styles.css section 6 -->
+    <div class="legend">
+      <span><i class="swatch cat-good"></i>Age uncertainty ≤ 20%</span>
+      <span><i class="swatch cat-bad"></i>Age uncertainty &gt; 20%</span>
+      <span><i class="swatch cat-out"></i>Outside method’s range</span>
+    </div>
+  </section>
+
+  <!-- FOOTNOTE -->
+  <hr class="rule thin">
+  <p class="foot"><span class="star">*</span> Dots mark each host’s median age. Shaded bars show the age range each framework is calibrated for.</p>
+</main>
+
+<!-- Hover box; filled in by js/chart.js, styled in css/styles.css (section 8) -->
+<div class="tip" id="tip"></div>
+
+<!-- SCRIPTS: keep this order (data -> settings -> drawing code -> theme dots) -->
+<script src="data/hosts.js"></script>
+<script src="js/config.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/theme.js"></script>
+</body>
+</html>

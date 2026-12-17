@@ -1,0 +1,223 @@
+/* =====================================================================
+   STYLES - glassy, editorial look matching the Cargo site
+   Sections:
+     1. THEMES & COLORS      - three palettes (periwinkle / paper / teal)
+     2. FONTS                - script, serif, sans, mono
+     3. PAGE, FRAME & GLASS  - background blobs, frosted cards
+     4. HEADER, TITLE, TEXT  - top row, script title, paragraph, footnote
+     5. TEXT IN THE PLOT     - axis numbers, lane names
+     6. DOTS & SHAPES        - dots, range bars, grid lines, legend swatches
+     7. HIGHLIGHT            - ring, dashed line, age labels of the pinned star
+     8. HOVER BOX            - tooltip
+     9. SMALL PARTS          - hint pill, theme dots, legend, responsive
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. THEMES & COLORS
+   Pick the theme with data-theme on <html> in index.html.
+   Edit a hex value to retune a theme.
+   --bg           page color            --blob1/2/3   soft color clouds behind the glass
+   --glass        frosted card fill     --glass-edge  card border
+   --ink / --mute main / secondary text --line        hairlines + grid
+   --good/bad/out DOT COLORS            --m0..m3      LANE COLORS
+   --------------------------------------------------------------------- */
+
+/* periwinkle  (your CV page) */
+:root, :root[data-theme="periwinkle"]{
+  --bg:#cfdbf8;
+  --blob1:#b9c6ee; --blob2:#e2e8fb; --blob3:#a9b6e6;
+  --glass:rgba(255,255,255,.34); --glass-strong:rgba(255,255,255,.52); --glass-edge:rgba(255,255,255,.75);
+  --shadow:rgba(52,64,140,.16);
+  --ink:#232851; --mute:#5c6396; --line:rgba(35,40,81,.14); --accent:#6f77c4;
+  --good:#0a8680; --bad:#d9a54a; --out:#6f77c4;
+  --m0:#4a4f78; --m1:#0a6486; --m2:#c0522f; --m3:#6b3f94;
+}
+
+
+/* teal  (your Art page) - light text on a deep color */
+:root[data-theme="teal"]{
+  --bg:#034760;
+  --blob1:#0d86ad; --blob2:#05394d; --blob3:#177f96;
+  --glass:rgba(255, 255, 255, 0.034); --glass-strong:rgba(6,60,84,.28); --glass-edge:rgba(255,255,255,.28);
+  --shadow:rgba(0,20,40,.35);
+  --ink:#eef7fb; --mute:#a9d0df; --line:rgba(238,247,251,.20); --accent:#c9cdf5;
+  --good:#69ffc6; --bad:#ffb86b; --out:#c9cdf5;
+  --m0:#c9d3e6; --m1:#8fd3ff; --m2:#ffb27a; --m3:#e0a8ff;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. FONTS
+   --------------------------------------------------------------------- */
+:root{
+  --script:"Pinyon Script","Snell Roundhand","Apple Chancery",cursive;      /* big titles */
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;             /* paragraphs, lane names */
+  --sans:"Space Grotesk","Helvetica Neue",Arial,sans-serif;                 /* small labels, numbers */
+  --mono:"DM Mono",ui-monospace,Menlo,monospace;                            /* pill buttons */
+
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. PAGE, FRAME & GLASS
+   --------------------------------------------------------------------- */
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--serif); font-weight:400; line-height:1.5;
+  min-height:100vh; padding:clamp(10px,3vw,40px);
+  transition:background-color .5s, color .5s;
+}
+/* soft blurred color clouds behind the glass (the "glassy" look) */
+body::before{
+  content:""; position:fixed; inset:-10%; z-index:-1; filter:blur(40px);
+  background:
+    radial-gradient(38% 34% at 18% 22%, var(--blob1), transparent 70%),
+    radial-gradient(34% 38% at 82% 72%, var(--blob2), transparent 70%),
+    radial-gradient(30% 30% at 62% 12%, var(--blob3), transparent 70%),
+    radial-gradient(28% 32% at 20% 85%, var(--blob3), transparent 70%);
+}
+
+/* outer rounded frame (like the "page" card on your site) */
+.frame{
+  max-width:1180px; margin:0 auto;
+  padding:clamp(16px,2.6vw,30px) clamp(16px,3vw,36px) clamp(20px,3vw,34px);
+  background:var(--glass); border:1px solid var(--glass-edge); border-radius:20px;
+  -webkit-backdrop-filter:blur(22px) saturate(1.25); backdrop-filter:blur(22px) saturate(1.25);
+  box-shadow:inset 0 1px 0 var(--glass-edge), 0 30px 80px -20px var(--shadow);
+}
+
+/* inner card that holds the plot */
+.plot-card{
+  margin-top:18px; padding:clamp(10px,2vw,22px);
+  background:var(--glass-strong); border:1px solid var(--glass-edge); border-radius:16px;
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 var(--glass-edge), 0 14px 40px -18px var(--shadow);
+}
+
+.rule{border:0; border-top:1px solid var(--ink); opacity:.8; margin:12px 0 0}
+.rule.thin{border-top-color:var(--line); opacity:1; margin:22px 0 10px}
+
+
+/* ---------------------------------------------------------------------
+   4. HEADER, TITLE, TEXT
+   --------------------------------------------------------------------- */
+.top{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:12px}
+.top-label{font-family:var(--sans); font-size:14px; font-weight:500}         /* small left label */
+.top-script{font-family:var(--script); font-size:clamp(24px,3vw,32px); text-align:center}   /* center script */
+
+.title{                                         /* big script title */
+  font-family:var(--script); font-weight:400;
+  font-size:clamp(38px,8vw,92px); line-height:1.05; letter-spacing:.005em;
+  margin:14px 0 6px -4px;
+}
+.star{font-family:var(--serif); font-size:.55em; vertical-align:.55em}      /* the asterisk */
+
+.intro{display:flex; gap:24px; align-items:flex-end; justify-content:space-between; flex-wrap:wrap}
+.lede{font-size:clamp(16px,1.8vw,21px); font-weight:400; margin:0; max-width:62ch}   /* paragraph */
+.foot{font-family:var(--sans); font-size:13px; color:var(--mute); margin:0}          /* footnote */
+
+
+/* ---------------------------------------------------------------------
+   5. TEXT IN THE PLOT  (SVG text; sizes are in plot units ~ px at 900 wide)
+   --------------------------------------------------------------------- */
+svg{width:100%; height:auto; display:block; overflow:visible}
+svg text{fill:var(--ink); font-family:var(--sans)}
+
+.tick-label{font-size:13px; fill:var(--mute)}                  /* numbers under the axis */
+.axis-title{font-size:13px; fill:var(--mute); font-style:normal} /* "Age (Gyr)" */
+.lane-name{font-family:var(--serif); font-style:italic; font-weight:500; font-size:21px; fill:var(--lane)}   /* GyroNet, GPgyro... */
+.lane-note{font-size:11.5px; fill:var(--mute)}                 /* "13 with no age" */
+
+
+/* ---------------------------------------------------------------------
+   6. DOTS & SHAPES
+   --------------------------------------------------------------------- */
+.grid-line{stroke:var(--line); stroke-width:1; stroke-dasharray:2 5}      /* vertical grid lines */
+
+/* each lane sets --lane to its color (section 1: --m0..--m3) */
+.range-fill{fill:var(--lane); opacity:.10}                                /* shaded calibrated range */
+.range-edge{fill:none; stroke:var(--lane); stroke-width:1; opacity:.55}
+.range-fill,.range-edge{rx:14px; ry:14px}                                 /* corner roundness */
+
+.dot{
+  stroke:var(--glass-edge); stroke-width:1.2;                             /* thin glassy rim */
+  filter:drop-shadow(0 1px 1.5px var(--shadow));
+  transition:opacity .2s;
+}
+.dot:focus-visible{outline:none; stroke:var(--ink); stroke-width:2.5}     /* keyboard focus */
+/* dot size is set in js/config.js (dotRadius) */
+
+.cat-good{fill:var(--good)}
+.cat-bad{fill:var(--bad)}
+.dot.cat-out{fill:transparent; stroke:var(--out); stroke-width:1.6; filter:none}   /* hollow = outside range */
+
+
+/* ---------------------------------------------------------------------
+   7. HIGHLIGHT  (the star you hover over or click to pin)
+   --------------------------------------------------------------------- */
+.link-line{fill:none; stroke:var(--ink); stroke-width:1; stroke-dasharray:3 4; opacity:.65}  /* line joining the lanes */
+.halo-ring{fill:none; stroke:var(--ink); stroke-width:1.4}                                   /* ring around each dot */
+.halo-label{                                                                                  /* "4.7 Gyr" labels */
+  font-family:var(--serif); font-style:italic; font-weight:500; font-size:16px;
+  stroke:var(--glass-strong); stroke-width:4px; paint-order:stroke;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. HOVER BOX
+   --------------------------------------------------------------------- */
+.tip{
+  position:fixed; pointer-events:none; display:none; z-index:5; max-width:260px;
+  padding:10px 12px; border-radius:12px;
+  font-family:var(--sans); font-size:12.5px; line-height:1.5; color:var(--ink);
+  background:var(--glass-strong); border:1px solid var(--glass-edge);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3); backdrop-filter:blur(16px) saturate(1.3);
+  box-shadow:0 12px 34px -10px var(--shadow);
+}
+:root[data-theme="periwinkle"] .tip{background:rgba(236,241,253,.85)}
+:root[data-theme="teal"] .tip{background:rgba(8,70,96,.80)}
+.tip b{font-family:var(--serif); font-size:17px; font-weight:500}
+.tip .faint{color:var(--mute)}
+
+
+/* ---------------------------------------------------------------------
+   9. SMALL PARTS
+   --------------------------------------------------------------------- */
+/* hint pill (outlined, like the "download CV.pdf" button) */
+.hint{
+  font-family:var(--mono); font-size:12px; color:var(--accent); margin:0; min-height:34px;
+  padding:7px 16px; border:1px solid var(--accent); border-radius:999px; background:var(--glass);
+}
+
+/* light / dark toggle (one button) */
+.theme-toggle{
+  justify-self:end; cursor:pointer;
+  font-family:var(--mono); font-size:12px; color:var(--accent);
+  padding:6px 14px; border:1px solid var(--accent); border-radius:999px; background:var(--glass);
+}
+.theme-toggle:focus-visible{outline:2px solid var(--ink); outline-offset:3px}
+.theme-toggle span{opacity:.45}
+/* the active mode is shown in full strength and underlined */
+:root[data-theme="periwinkle"] .theme-toggle [data-mode="light"],
+:root[data-theme="teal"] .theme-toggle [data-mode="dark"]{opacity:1; text-decoration:underline; text-underline-offset:3px}
+
+/* legend */
+.legend{display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:14px; justify-content:center; font-family:var(--sans); font-size:13px}
+.legend span{display:inline-flex; align-items:center; gap:8px}
+.swatch{width:13px; height:13px; border-radius:50%; display:inline-block}
+.swatch.cat-good{background:var(--good)}
+.swatch.cat-bad{background:var(--bad)}
+.swatch.cat-out{background:transparent; border:1.6px solid var(--out)}
+
+@media (max-width:640px){
+  .top{grid-template-columns:1fr auto}
+  .top-script{display:none}
+  .intro{align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){body,.dot{transition:none}}
