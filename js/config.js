@@ -43,7 +43,7 @@ window.CONFIG = {
 
   /* --- E. TEXT in the hover box / hint line ------------------------------- */
   text: {
-    hintDefault: "Hover or tap a dot to see that host in every method.",
+    hintDefault: "Hover for details. Click or tap a dot to show its error bars.",
     hintPinned: function (name) { return "Pinned: " + name + ". Click the dot again, or empty space, to clear."; },
     categories: {
       good: "Age uncertainty ≤ 20%",

@@ -66,6 +66,18 @@
   });
 
 
+  // asymmetric bar: v = [age, +error, -error]. Missing side = not drawn.
+  function errorBar(v, y, parent) {
+    var age = v[0], hi = age + Math.abs(v[1] || 0), lo = Math.max(0, age - Math.abs(v[2] || 0));
+    var g = el("g", {}, parent, "err"), x1 = X(lo), x2 = X(hi);
+    el("line", { x1: x1, x2: x2, y1: y, y2: y }, g);
+    function cap(x) { el("line", { x1: x, x2: x, y1: y - 6, y2: y + 6 }, g); }
+    if (v[2] != null && lo <= AX) cap(x1);
+    if (hi > AX) el("path", { d: "M" + x2 + " " + (y - 5) + "l8 5l-8 5" }, g);
+    else if (v[1] != null) cap(x2);
+  }
+
+
   /* ---------- 4. HOVER BOX TEXT ---------- */
   function tooltipHTML(star, m, v, cat) {
     var up = v[1] != null ? "+" + fmt(v[1]) : "n/a";
@@ -125,6 +137,10 @@
         c.addEventListener("click",      function () { pinned = (pinned === s.id) ? null : s.id; show(); highlight(pinned || s.id); updateHint(); });
         c.addEventListener("mouseleave", hide);
         c.addEventListener("blur",       hide);
+        c.addEventListener("keydown",    function (e) {      // Enter / Space = click
+          if (e.key !== "Enter" && e.key !== " ") return;
+          e.preventDefault(); c.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+        });
       });
     });
   }
@@ -138,10 +154,17 @@
     Object.keys(dots).forEach(function (k) {
       dots[k].forEach(function (d) { d.el.style.opacity = (!id || k === id) ? 1 : 0.25; });
     });
+    var key = document.querySelector(".err-key");
+    key.hidden = !(id && id === pinned);      // legend entry only while bars show
     if (!id || !dots[id]) return;
 
     var g = el("g", { id: "overlay", "pointer-events": "none" }, svg), list = dots[id];
     el("polyline", { points: list.map(function (d) { return d.cx + "," + d.cy; }).join(" ") }, g, "link-line");
+    // error bars: only for the clicked (pinned) host, drawn over the faded dots
+    if (id === pinned) list.forEach(function (d) {
+      errorBar(d.v, d.cy, g);
+      el("circle", { cx: d.cx, cy: d.cy, r: CH.dotRadius }, g, d.el.getAttribute("class"));
+    });
     list.forEach(function (d) {
       el("circle", { cx: d.cx, cy: d.cy, r: CH.ringRadius }, g, "halo-ring");
       var right = d.cx > CH.width - 130;
@@ -154,7 +177,7 @@
 
   // click on empty plot space clears the pin
   svg.addEventListener("click", function (e) {
-    if (e.target === svg) { pinned = null; highlight(null); updateHint(); }
+    if (!e.target.classList.contains("dot")) { pinned = null; highlight(null); updateHint(); }
   });
 
 

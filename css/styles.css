@@ -169,6 +169,12 @@ svg text{fill:var(--ink); font-family:var(--sans)}
 }
 
 
+.err{fill:none; stroke:var(--ink); stroke-width:1.6}                                          /* error bars of the clicked star */
+.legend .err-key[hidden]{display:none}
+.bar-key{width:20px; height:9px; display:inline-block; border-inline:1.5px solid var(--ink);
+  background:linear-gradient(var(--ink),var(--ink)) center/100% 1.5px no-repeat}
+
+
 /* ---------------------------------------------------------------------
    8. HOVER BOX
    --------------------------------------------------------------------- */
